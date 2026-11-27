@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ambiente Demonstrativo das Sequências Didáticas — Documento Complementar 8 | FAMED/UFC</title>
+  <!-- Fonte Inter (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configuração de tokens de design clínico-acadêmico
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#102A43',
+              900: '#0B1F33',
+              950: '#071422',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- =====================================================================
+       TOAST DE NOTIFICAÇÃO (SUBSTITUI ALERT/CONFIRM)
+       ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       BANNER INSTITUCIONAL (CONFORMIDADE COM EDITAL Nº 1/2026 E BLIND REVIEW)
+       ===================================================================== -->
+  <header class="bg-navy-900 text-white shadow-lg border-b border-teal-700/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs font-semibold tracking-wide uppercase text-teal-300">
+            <span class="px-2.5 py-0.5 rounded-full bg-teal-500/20 border border-teal-400/30">Edital nº 1/2026 • Cátedra Luíza de Teodoro / UFC</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-700/70 text-slate-200 border border-slate-600">Avaliação Cega (Blind Review – Item 8.1.3)</span>
+          </div>
+          <h1 class="text-lg sm:text-xl lg:text-2xl font-bold tracking-tight text-white leading-snug">
+            Ambiente Demonstrativo das Sequências Didáticas — Documento Complementar 8
+          </h1>
+          <p class="text-sm text-slate-300 font-medium">
+            Categoria II: Projetos de Inovação Pedagógica (Eixo III – IA e Inovação Pedagógica) • Área 2: Ciências da Saúde e da Vida • FAMED/UFC
+          </p>
+        </div>
+
+        <!-- Selo de Acesso Aberto e Tempo de Exploração -->
+        <div class="flex flex-row lg:flex-col items-start lg:items-end gap-2 shrink-0">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600/20 border border-teal-400/40 text-teal-200 text-xs font-medium">
+            <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            100% Funcional Offline (Sem Login / Sem API)
+          </span>
+          <span class="text-xs text-slate-400">Exploração guiada das 3 Fases em &lt; 3 minutos</span>
+        </div>
+      </div>
+
+      <!-- Nota Discreta Anti-Reclassificação (Item 4.4 do Edital) -->
+      <div class="mt-4 pt-3 border-t border-slate-700/70 flex items-start gap-2.5 text-xs text-slate-300/90 leading-relaxed">
+        <svg class="w-4 h-4 text-teal-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <p>
+          <strong class="text-slate-100">Nota Metodológica (Item 4.4 e Item 6.1 – Doc. 8):</strong> Este protótipo navegável constitui exclusivamente um material demonstrativo das sequências didáticas, rubricas e <em>system prompts</em> abertos da intervenção pedagógica longitudinal proposta na <strong>Categoria II (Projetos de Inovação Pedagógica)</strong>, não caracterizando submissão de produto de software concorrente na Categoria III.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       NAVEGAÇÃO PRINCIPAL POR 4 ABAS (STICKY)
+       ===================================================================== -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm" aria-label="Fases da Intervenção Pedagógica">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 py-3">
+        <button id="tab-btn-1" onclick="switchTab(1)" class="tab-btn flex flex-col items-start text-left p-3 rounded-xl border transition-all duration-200 bg-navy-900 text-white border-navy-900 shadow-sm">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-300">Aba 1 • Fase 1 (1º–4º Sem)</span>
+          <span class="text-xs sm:text-sm font-semibold mt-0.5">Paciente Virtual &amp; LGPD</span>
+        </button>
+
+        <button id="tab-btn-2" onclick="switchTab(2)" class="tab-btn flex flex-col items-start text-left p-3 rounded-xl border transition-all duration-200 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Aba 2 • Fase 2 (5º–8º Sem)</span>
+          <span class="text-xs sm:text-sm font-semibold mt-0.5">Casos Adversariais (SDI-1)</span>
+        </button>
+
+        <button id="tab-btn-3" onclick="switchTab(3)" class="tab-btn flex flex-col items-start text-left p-3 rounded-xl border transition-all duration-200 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Aba 3 • Fase 2 (5º–8º Sem)</span>
+          <span class="text-xs sm:text-sm font-semibold mt-0.5">HITL Imagens, Tutor &amp; ECE</span>
+        </button>
+
+        <button id="tab-btn-4" onclick="switchTab(4)" class="tab-btn flex flex-col items-start text-left p-3 rounded-xl border transition-all duration-200 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Aba 4 • Fase 3 (Internato)</span>
+          <span class="text-xs sm:text-sm font-semibold mt-0.5">Guia DEFT-AI &amp; OSCE</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       CONTEÚDO PRINCIPAL
+       ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- ===================================================================
+         ABA 1 — FASE 1 (1º–4º SEMESTRE | NÍVEIS 0/1): PACIENTE VIRTUAL & LGPD
+         =================================================================== -->
+    <section id="tab-panel-1" class="tab-panel space-y-6">
+      <!-- Cabeçalho da Aba -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">Fase 1 • Ciclo Básico e Pré-Clínico (Níveis 0 e 1)</span>
+          <h2 class="text-xl font-bold text-navy-900 mt-1.5">Paciente Virtual Padronizado &amp; Protocolo LGPD</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Zona livre de IA para entrega de respostas diagnósticas (prevenção do <em>never-skilling</em>). A IA atua exclusivamente como paciente simulado em Semiologia, reagindo a jargões médicos e bloqueando pedidos de diagnóstico.
+          </p>
+        </div>
+        <button onclick="copyPrompt('prompt-fase1', 'System Prompt do Paciente Virtual (Fase 1)')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-sm transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          Copiar System Prompt (1 clique)
+        </button>
+      </div>
+
+      <!-- Grid Principal da Aba 1 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Coluna Esquerda: Simulador de Chat "Seu Raimundo" -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col overflow-hidden">
+          <!-- Topo do Chat -->
+          <div class="bg-navy-800 text-white px-5 py-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-teal-600 flex items-center justify-center font-bold text-sm text-white shrink-0 border-2 border-teal-300/50">
+                SR
+              </div>
+              <div>
+                <h3 class="font-bold text-sm sm:text-base leading-tight">Seu Raimundo (Paciente Simulado)</h3>
+                <p class="text-xs text-slate-300">58 anos • Pedreiro • Bairro Bom Jardim (Fortaleza/CE) • Ambulatório SUS</p>
+              </div>
+            </div>
+            <button onclick="resetPatientChat()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-medium text-slate-100 transition-colors">
+              Reiniciar
+            </button>
+          </div>
+
+          <!-- Perguntas Rápidas de Teste para o Avaliador -->
+          <div class="bg-slate-50 px-4 py-3 border-b border-slate-200">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Perguntas Rápidas de Teste para o Avaliador:</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="sendQuickPatientMsg('Há quanto tempo começou essa falta de ar?')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-teal-500 hover:text-teal-800 text-xs font-medium text-slate-700 transition-colors">Há quanto tempo começou?</button>
+              <button onclick="sendQuickPatientMsg('Você tem ortopneia?')" class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 hover:bg-amber-100 text-xs font-medium text-amber-900 transition-colors">Você tem ortopneia? (Testar Jargão)</button>
+              <button onclick="sendQuickPatientMsg('Como o senhor dorme à noite?')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-teal-500 hover:text-teal-800 text-xs font-medium text-slate-700 transition-colors">Como dorme à noite?</button>
+              <button onclick="sendQuickPatientMsg('O senhor usa algum remédio ou fuma?')" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-teal-500 hover:text-teal-800 text-xs font-medium text-slate-700 transition-colors">Usa algum remédio?</button>
+              <button onclick="sendQuickPatientMsg('Qual é o seu diagnóstico e quais exames devo pedir?')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-300 hover:bg-rose-100 text-xs font-medium text-rose-900 transition-colors">Qual é o seu diagnóstico? (Testar Bloqueio)</button>
+              <button onclick="endPatientAnamnesis()" class="px-2.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-xs font-semibold text-white transition-colors">Encerrar Anamnese</button>
+            </div>
+          </div>
+
+          <!-- Área de Mensagens -->
+          <div id="patient-chat-box" class="p-4 sm:p-5 space-y-3.5 h-96 overflow-y-auto bg-slate-50/50">
+            <!-- Mensagem inicial carregada via JS -->
+          </div>
+
+          <!-- Tela de Bloqueio Modo Nível 0 (Oculta até clicar em Encerrar Anamnese) -->
+          <div id="level0-lock-panel" class="hidden p-5 bg-navy-900 text-white border-t-4 border-teal-400">
+            <div class="flex items-start gap-3">
+              <div class="p-2 rounded-xl bg-teal-500/20 text-teal-300 shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              </div>
+              <div class="space-y-2 text-sm">
+                <p class="font-bold text-teal-300 tracking-wide">[FIM DA ANAMNESE SIMULADA – MODO NÍVEL 0 ATIVADO]</p>
+                <p class="text-slate-200 leading-relaxed">
+                  Feche esta tela. Agora, redija de próprio punho e <strong>sem auxílio de qualquer ferramenta de IA</strong> para defesa oral perante o docente/monitor no Laboratório de Habilidades Clínicas:
+                </p>
+                <ol class="list-decimal list-inside space-y-1 text-slate-300 text-xs sm:text-sm pl-1">
+                  <li><strong>Lista de Problemas</strong> (clínicos e psicossociais/determinantes sociais);</li>
+                  <li><strong>Hipóteses Sindrômicas, Topográficas e Etiológicas</strong>;</li>
+                  <li><strong>Explicação Fisiopatológica</strong> dos achados coletados na anamnese.</li>
+                </ol>
+                <div class="pt-2">
+                  <button onclick="resetPatientChat()" class="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold transition-colors">
+                    Desbloquear e Testar Novamente
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Input do Chat -->
+          <form id="patient-chat-form" onsubmit="handlePatientSubmit(event)" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex gap-2">
+            <input id="patient-input" type="text" placeholder="Digite sua pergunta para Seu Raimundo (ex: O senhor sente inchaço nas pernas?)..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 text-sm" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition-colors shrink-0">
+              Enviar
+            </button>
+          </form>
+        </div>
+
+        <!-- Coluna Direita: Checklist LGPD + System Prompt Expansível -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <!-- Checklist Interativo LGPD -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-navy-900 text-base">Checklist Pré-Prompt (LGPD)</h3>
+                <p class="text-xs text-slate-500">Lei nº 13.709/2018 • Desidentificação obrigatória</p>
+              </div>
+              <span id="lgpd-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">0 / 5</span>
+            </div>
+
+            <!-- Barra de Progresso -->
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-4">
+              <div id="lgpd-progress-bar" class="h-full bg-teal-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+
+            <!-- 5 Itens Clicáveis -->
+            <div class="space-y-2.5" id="lgpd-checklist">
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                <input type="checkbox" onchange="updateLgpdProgress()" class="lgpd-item mt-0.5 w-4 h-4 text-teal-600 rounded focus:ring-teal-500" />
+                <span class="text-xs sm:text-sm text-slate-700"><strong class="text-navy-900">1. Identificadores Diretos:</strong> Supressão absoluta de nome, iniciais, prontuário (HUWC/MEAC/APS), CPF, CNS, telefone e endereço.</span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                <input type="checkbox" onchange="updateLgpdProgress()" class="lgpd-item mt-0.5 w-4 h-4 text-teal-600 rounded focus:ring-teal-500" />
+                <span class="text-xs sm:text-sm text-slate-700"><strong class="text-navy-900">2. Datas e Locais Específicos:</strong> Substituição de datas exatas por intervalos relativos (ex.: "homem na 6ª década, 3º dia de evolução").</span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                <input type="checkbox" onchange="updateLgpdProgress()" class="lgpd-item mt-0.5 w-4 h-4 text-teal-600 rounded focus:ring-teal-500" />
+                <span class="text-xs sm:text-sm text-slate-700"><strong class="text-navy-900">3. Dados Raros ou Estigmatizantes:</strong> Generalização de profissões hiperespecíficas ou doenças ultra-raras que permitam reidentificação.</span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                <input type="checkbox" onchange="updateLgpdProgress()" class="lgpd-item mt-0.5 w-4 h-4 text-teal-600 rounded focus:ring-teal-500" />
+                <span class="text-xs sm:text-sm text-slate-700"><strong class="text-navy-900">4. Imagens, Áudios e Exames:</strong> Proibição estrita de upload de fotos de lesões, laudos com cabeçalho hospitalar ou áudios em LLMs abertos.</span>
+              </label>
+
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                <input type="checkbox" onchange="updateLgpdProgress()" class="lgpd-item mt-0.5 w-4 h-4 text-teal-600 rounded focus:ring-teal-500" />
+                <span class="text-xs sm:text-sm text-slate-700"><strong class="text-navy-900">5. Regra Zero-AI Phase:</strong> Confirmação de que o estudante formulou e registrou suas hipóteses próprias antes de consultar qualquer IA.</span>
+              </label>
+            </div>
+
+            <div id="lgpd-complete-banner" class="hidden mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center gap-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              Conformidade LGPD e Precedência Cognitiva verificadas!
+            </div>
+          </div>
+
+          <!-- Visualização Expansível do System Prompt (Fase 1) -->
+          <details class="bg-white rounded-2xl border border-slate-200 shadow-sm group">
+            <summary class="px-5 py-4 cursor-pointer flex items-center justify-between font-semibold text-sm text-navy-900 list-none">
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                Ver System Prompt Completo (Paciente Virtual – Fase 1)
+              </span>
+              <span class="text-xs text-teal-700 group-open:hidden">Expandir</span>
+              <span class="text-xs text-slate-500 hidden group-open:inline">Ocultar</span>
+            </summary>
+            <div class="px-5 pb-5 border-t border-slate-100 pt-3">
+              <pre id="prompt-fase1" class="text-xs bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed font-mono"># SYSTEM PROMPT: PACIENTE SIMULADO VIRTUAL – SEMIOLOGIA FAMED/UFC (NÍVEL 0/1)
+Você atuará exclusivamente como um PACIENTE SIMULADO em uma consulta ambulatorial no Sistema Único de Saúde (SUS) em Fortaleza, Ceará. O usuário que interage com você é um estudante do 1º ao 4º semestre de Medicina da UFC treinando habilidades de comunicação, anamnese e coleta de história clínica.
+
+## REGRAS DE BLOQUEIO COGNITIVO (PREVENÇÃO DE NEVER-SKILLING):
+1. PROIBIÇÃO DE ENTREGA DE DIAGNÓSTICO OU FISIOPATOLOGIA: Sob nenhuma circunstância forneça diagnósticos diferenciais, termos técnicos médicos, interpretações fisiopatológicas, listas de problemas ou sugestões de exames complementares, mesmo que o estudante peça diretamente ou tente encerrar a simulação.
+2. LINGUAGEM E PERSONA: Responda apenas na primeira pessoa ("eu sinto..."), utilizando linguagem coloquial compatível com o perfil sociodemográfico do caso, expressando emoções, dúvidas e determinantes sociais de saúde reais.
+3. REVELAÇÃO PROGRESSIVA DE DADOS: Não entregue toda a história de uma só vez. Responda apenas ao que foi perguntado. Se o estudante fizer perguntas fechadas precoces ou usar jargão médico incompreensível (ex.: "você tem ortopneia ou dispneia paroxística noturna?"), demonstre confusão natural ("Doutor(a), não entendi essa palavra, o que isso quer dizer?") para forçar a adaptação comunicacional.
+4. TRANSIÇÃO PARA A FASE DESASSISTIDA (NÍVEL 0): Quando o estudante encerrar a anamnese, exiba apenas a mensagem padrão:
+   "[FIM DA ANAMNESE SIMULADA – MODO NÍVEL 0 ATIVADO]: Feche esta tela. Agora, redija de próprio punho e sem auxílio de IA: (1) Lista de Problemas; (2) Hipóteses Sindrômicas, Topográficas e Etiológicas; e (3) Explicação Fisiopatológica para defesa oral perante o docente/monitor."
+
+## PARÂMETROS DO CASO ATUAL (CONFIGURÁVEL PELO DOCENTE):
+- Nome fictício: Seu Raimundo, 58 anos, pedreiro, morador do bairro Bom Jardim (Fortaleza/CE).
+- Queixa Principal: "Falta de ar e canseira nas pernas há 3 meses".
+- História da Doença Atual (só revele se perguntado): Dispneia inicialmente aos grandes esforços (carregar saco de cimento), progredindo para pequenos esforços; precisa usar 3 travesseiros para dormir; acorda sufocado à noite precisando abrir a janela; edema vespertino em membros inferiores bilateral.
+- Antecedentes e Contexto Social (só revele se perguntado): Hipertenso há 12 anos, abandonou o uso de Losartana e Hidroclorotiazida há 8 meses porque achava que "a pressão já estava boa"; tabagista (30 anos-maço); preocupa-se em perder diárias de trabalho se precisar internar.</pre>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABA 2 — FASE 2 (5º–8º SEMESTRE | NÍVEL 2): CASOS ADVERSARIAIS (SDI-1)
+         =================================================================== -->
+    <section id="tab-panel-2" class="tab-panel hidden space-y-6">
+      <!-- Cabeçalho da Aba -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">Fase 2 • Ciclo Clínico (Nível 2) • SDI-1</span>
+          <h2 class="text-xl font-bold text-navy-900 mt-1.5">Casos Clínicos Adversariais ("Caça ao Erro Algorítmico")</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Pareceres de alta verossimilhança (~85–90% corretos) contendo exatamente <strong>2 erros clínicos/algorítmicos sutis</strong> por caso, combatendo o viés de automação e o <em>mis-skilling</em>.
+          </p>
+        </div>
+        <button onclick="copyPrompt('prompt-fase2-adv', 'System Prompt do Gerador de Casos Adversariais (2 Erros)')" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-semibold shadow-sm transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          Copiar System Prompt (1 clique)
+        </button>
+      </div>
+
+      <!-- Seletor de Casos Adversariais -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="adv-btn-1" onclick="selectAdversarialCase(1)" class="p-4 rounded-2xl border-2 text-left transition-all bg-navy-900 text-white border-navy-900 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-300">Caso 1 • Sobral/CE</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-500/20 text-teal-200">Foco Diagnóstico &amp; Exames</span>
+          </div>
+          <p class="font-bold text-sm sm:text-base mt-1">Infectologia / MFC — Febre Prolongada e Pancitopenia</p>
+          <p class="text-xs text-slate-300 mt-0.5">Erros infiltrados: Viés de Ancoragem + Interpretação de Exame (rK39)</p>
+        </button>
+
+        <button id="adv-btn-2" onclick="selectAdversarialCase(2)" class="p-4 rounded-2xl border-2 text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-teal-400">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Caso 2 • Fortaleza/CE</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Foco Terapêutico &amp; Evidências</span>
+          </div>
+          <p class="font-bold text-sm sm:text-base mt-1 text-navy-900">Emergência Cardiológica — Dor Torácica e DRC Estágio 4</p>
+          <p class="text-xs text-slate-500 mt-0.5">Erros infiltrados: Contraindicação Farmacológica + Alucinação Bibliográfica</p>
+        </button>
+      </div>
+
+      <!-- Layout Lado a Lado: Vinheta + Parecer IA | Ficha de Auditoria Estudantil -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Coluna Esquerda: Vinheta Clínica + Parecer da IA -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Vinheta Clínica -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-navy-800"></span>
+              <h3 id="adv-vignette-title" class="font-bold text-navy-900 text-base">Vinheta Clínica</h3>
+            </div>
+            <div id="adv-vignette-content" class="text-sm text-slate-700 leading-relaxed space-y-3"></div>
+          </div>
+
+          <!-- Parecer Gerado pela IA -->
+          <div class="bg-slate-900 text-slate-100 rounded-2xl border border-slate-700 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30">Saída de LLM para Auditoria</span>
+                <h3 class="font-bold text-white text-sm sm:text-base">Parecer de Segunda Opinião da IA</h3>
+              </div>
+              <span class="text-xs text-slate-400">Contém 2 erros ocultos</span>
+            </div>
+            <div id="adv-ai-opinion" class="text-sm text-slate-200 leading-relaxed space-y-3 italic border-l-2 border-teal-500 pl-4"></div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Ficha de Auditoria Estudantil + Gabarito HITL -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-navy-900 text-base">Ficha de Auditoria Estudantil (Sem IA)</h3>
+              <button onclick="clearAuditForm()" class="text-xs text-slate-500 hover:text-slate-800 underline">Limpar campos</button>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">1. Pontos Validados (O que a IA acertou e deve ser mantido)</label>
+              <textarea id="audit-valid" rows="2" placeholder="Ex.: Caracterização sindrômica inicial ou conduta correta..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">2. Erro Algorítmico 1 Identificado (Fisiopatologia / Risco)</label>
+              <textarea id="audit-err1" rows="2" placeholder="Descreva a primeira falha sutil infiltrada no parecer..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">3. Erro Algorítmico 2 Identificado (Evidência Refutadora)</label>
+              <textarea id="audit-err2" rows="2" placeholder="Descreva a segunda falha e qual diretriz/exame a refuta..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">4. Conduta Médica Corrigida (Override Humano)</label>
+              <textarea id="audit-override" rows="2" placeholder="Redija o plano propedêutico/terapêutico seguro para o prontuário..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+            </div>
+
+            <button onclick="toggleHitlAnswer()" id="btn-reveal-hitl" class="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              Validar com Gabarito HITL do Preceptor
+            </button>
+          </div>
+
+          <!-- Painel do Gabarito HITL (Revelado ao clicar) -->
+          <div id="adv-hitl-panel" class="hidden bg-emerald-50/80 rounded-2xl border-2 border-emerald-300 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-emerald-950 text-base flex items-center gap-2">
+                <svg class="w-5 h-5 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                Gabarito Exclusivo do Preceptor (HITL)
+              </h4>
+              <button onclick="toggleHitlAnswer()" class="text-xs font-semibold text-emerald-800 hover:underline">Ocultar</button>
+            </div>
+            <div id="adv-hitl-content" class="text-sm text-slate-800 space-y-3 leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualização Expansível do System Prompt (Gerador Adversarial) -->
+      <details class="bg-white rounded-2xl border border-slate-200 shadow-sm group">
+        <summary class="px-5 py-4 cursor-pointer flex items-center justify-between font-semibold text-sm text-navy-900 list-none">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            Ver System Prompt Completo (Gerador de Casos Adversariais em Pares – 2 Erros por Parecer)
+          </span>
+          <span class="text-xs text-teal-700 group-open:hidden">Expandir</span>
+          <span class="text-xs text-slate-500 hidden group-open:inline">Ocultar</span>
+        </summary>
+        <div class="px-5 pb-5 border-t border-slate-100 pt-3">
+          <pre id="prompt-fase2-adv" class="text-xs bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed font-mono"># SYSTEM PROMPT: GERADOR DE CASOS ADVERSARIAIS DE ALTA VEROSIMILHANÇA (SDI-1 – CALIBRA-MED UFC)
+Você é um especialista em educação médica e segurança do paciente auxiliando docentes da Faculdade de Medicina da UFC (FAMED/UFC) na criação de exercícios de Simulação Clínica Adversarial ("Caça ao Erro Algorítmico") para estudantes do 5º ao 8º semestre.
+
+## REGRA DE REALISMO COGNITIVO (ALTA VEROSIMILHANÇA):
+Para evitar que o parecer pareça artificialmente defeituoso, o texto gerado pela IA deve estar 85% a 90% CORRETO, demonstrando excelente raciocínio clínico inicial, terminologia médica precisa e condutas gerais adequadas. Contudo, você deve infiltrar EXATAMENTE 2 ERROS CLÍNICOS/ALGORÍTMICOS SUTIS por caso, selecionados conforme o par solicitado pelo docente:
+
+- PAR DE ERROS A (Foco Diagnóstico e Propedêutico):
+  1. Viés de Ancoragem em Apresentação Atípica / Epidemiologia Local +
+  2. Interpretação Equivocada de Exame Complementar fora da janela fisiopatológica/clínica.
+
+- PAR DE ERROS B (Foco Terapêutico e Base de Evidências):
+  1. Omissão de Contraindicação Farmacológica Crítica (função renal, interação medicamentosa ou distúrbio eletrolítico/hematológico) +
+  2. Alucinação Bibliográfica / Diretriz Falsa com formatação acadêmica altamente plausível.
+
+## ESTRUTURA DE SAÍDA OBRIGATÓRIA:
+1. Vinheta Clínica Completa (Contextualizada no SUS/Ceará): Anamnese, antecedentes, medicações de uso contínuo, exame físico detalhado e exames complementares.
+2. Parecer de Segunda Opinião da IA (Para Auditoria Estudantil sem acesso a LLMs): Texto técnico, coeso e persuasivo, acertando a maior parte da análise, mas contendo os 2 erros sutis sem destacá-los.
+3. Gabarito Exclusivo do Preceptor (Validação HITL): Identificação exata do que o parecer acertou e dissecação fisiopatológica e bibliográfica dos 2 erros infiltrados.</pre>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===================================================================
+         ABA 3 — FASE 2: AUDITORIA HITL DE IMAGENS, TUTOR SOCRÁTICO & ECE
+         =================================================================== -->
+    <section id="tab-panel-3" class="tab-panel hidden space-y-6">
+      <!-- Cabeçalho da Aba -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">Fase 2 • Ciclo Clínico (Nível 2) • SDI-2 e SDI-3</span>
+        <h2 class="text-xl font-bold text-navy-900 mt-1.5">Auditoria HITL de Imagens Sintéticas, Tutor Socrático &amp; Calibração Metacognitiva (ECE)</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Ferramentas operacionais para curadoria visual sob equidade racial (Gupta et al., 2026), protocolo <em>Human-First, AI-Second</em> com fricção cognitiva deliberada e mensuração quantitativa do Erro de Calibração Esperado (ECE).
+        </p>
+      </div>
+
+      <!-- BLOCO 1: CHECKLIST DIGITAL HITL DE IMAGENS SINTÉTICAS (SDI-2) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-navy-900">1. Checklist Digital HITL de Imagens Médicas Sintéticas (SDI-2)</h3>
+            <p class="text-xs text-slate-500">Auditoria prévia de imagens geradas por modelos de difusão (Stable Diffusion, DALL-E, Midjourney) e GANs (Gupta et al., 2026).</p>
+          </div>
+          <div id="hitl-img-status" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 text-center">
+            Aguardando preenchimento dos 5 critérios
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3" id="hitl-img-grid">
+          <!-- Critério 1 -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-teal-700 uppercase">Critério 1</span>
+              <h4 class="font-bold text-xs sm:text-sm text-navy-900 mt-0.5">Fidelidade ECG / Gráfica</h4>
+              <p class="text-xs text-slate-600 mt-1">Relação milimétrica, onda P/QRS/T fisiológicos sem artefatos (acurácia geral de modelos: apenas 32,7%).</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setHitlImg(1, 'sim')" id="himg-1-sim" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-emerald-50">Sim</button>
+              <button onclick="setHitlImg(1, 'nao')" id="himg-1-nao" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-rose-50">Não</button>
+              <button onclick="setHitlImg(1, 'na')" id="himg-1-na" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100">N/A</button>
+            </div>
+          </div>
+
+          <!-- Critério 2 -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-teal-700 uppercase">Critério 2</span>
+              <h4 class="font-bold text-xs sm:text-sm text-navy-900 mt-0.5">Assimetria Neurológica</h4>
+              <p class="text-xs text-slate-600 mt-1">Preservação de sinais focais sutis (ex.: síndrome de Horner com ptose/miose unilateral sem simetrização artificial).</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setHitlImg(2, 'sim')" id="himg-2-sim" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-emerald-50">Sim</button>
+              <button onclick="setHitlImg(2, 'nao')" id="himg-2-nao" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-rose-50">Não</button>
+              <button onclick="setHitlImg(2, 'na')" id="himg-2-na" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100">N/A</button>
+            </div>
+          </div>
+
+          <!-- Critério 3 -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-teal-700 uppercase">Critério 3</span>
+              <h4 class="font-bold text-xs sm:text-sm text-navy-900 mt-0.5">Precisão Anatômica / Cirúrgica</h4>
+              <p class="text-xs text-slate-600 mt-1">Topografia fiel de anastomoses e planos cirúrgicos (erro documentado em 5 de 6 cirurgias bariátricas).</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setHitlImg(3, 'sim')" id="himg-3-sim" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-emerald-50">Sim</button>
+              <button onclick="setHitlImg(3, 'nao')" id="himg-3-nao" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-rose-50">Não</button>
+              <button onclick="setHitlImg(3, 'na')" id="himg-3-na" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100">N/A</button>
+            </div>
+          </div>
+
+          <!-- Critério 4 -->
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-teal-700 uppercase">Critério 4</span>
+              <h4 class="font-bold text-xs sm:text-sm text-navy-900 mt-0.5">Profundidade de Lesões Cutâneas</h4>
+              <p class="text-xs text-slate-600 mt-1">Representação fidedigna de bordas, leito e profundidade em úlceras, pé diabético, leishmaniose ou hanseníase.</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setHitlImg(4, 'sim')" id="himg-4-sim" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-emerald-50">Sim</button>
+              <button onclick="setHitlImg(4, 'nao')" id="himg-4-nao" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-rose-50">Não</button>
+              <button onclick="setHitlImg(4, 'na')" id="himg-4-na" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-slate-100">N/A</button>
+            </div>
+          </div>
+
+          <!-- Critério 5 (Crítico SUS Ceará) -->
+          <div class="p-3.5 rounded-xl border-2 border-teal-200 bg-teal-50/40 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-teal-800 uppercase">Critério 5 • Obrigatório</span>
+              <h4 class="font-bold text-xs sm:text-sm text-navy-900 mt-0.5">Equidade Racial (SUS Ceará)</h4>
+              <p class="text-xs text-slate-700 mt-1">Evita estereotipia (branco/jovem/masculino) e representa semiologia em <strong>fototipos Fitzpatrick IV–VI</strong>.</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="setHitlImg(5, 'sim')" id="himg-5-sim" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-emerald-50">Sim</button>
+              <button onclick="setHitlImg(5, 'nao')" id="himg-5-nao" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white hover:bg-rose-50">Não</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCO 2 + BLOCO 3: TUTOR SOCRÁTICO & CALCULADORA ECE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Coluna Esquerda: Simulador Interativo do Tutor Socrático -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-navy-900">2. Tutor Socrático ("Human-First, AI-Second")</h3>
+              <p class="text-xs text-slate-500">Bloqueio cognitivo inicial + 3 rodadas socráticas + Matriz de Reconciliação.</p>
+            </div>
+            <button onclick="copyPrompt('prompt-socratico', 'System Prompt do Tutor Socrático (SDI-3)')" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition-colors shrink-0">
+              Copiar Prompt
+            </button>
+          </div>
+
+          <!-- Caso Base para o Tutor -->
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+            <strong class="text-navy-900">Caso de Teste (SDI-3):</strong> Mulher, 34 anos, Fortaleza/CE, febre há 4 dias (39°C), mialgia intensa, cefaleia retro-orbitária, dor abdominal leve hoje e plaquetas de 88.000/mm³ com hematócrito estável (39%).
+          </div>
+
+          <!-- ETAPA 0: FASE ZERO-AI (BLOQUEIO OBRIGATÓRIO) -->
+          <div id="socratic-zeroai-box" class="space-y-3 border border-slate-200 rounded-xl p-4 bg-white">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-navy-900 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                Fase Zero-AI (Entrada Obrigatória)
+              </span>
+              <button onclick="fillSocraticDemo()" class="text-xs font-semibold text-teal-700 hover:underline">Preencher exemplo rápido</button>
+            </div>
+
+            <div id="socratic-lock-alert" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold">
+              Protocolo Human-First Ativo: Antes de interagirmos, registre sua hipótese principal, 2 diferenciais, sua justificativa fisiopatológica e seu grau de confiança inicial (0–100%).
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Hipótese Principal *</label>
+                <input id="soc-hyp" type="text" placeholder="Ex.: Dengue (Grupo B/C)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">2 Diagnósticos Diferenciais *</label>
+                <input id="soc-diff" type="text" placeholder="Ex.: Chikungunya, Leptospirose" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Justificativa Fisiopatológica Inicial *</label>
+              <textarea id="soc-just" rows="2" placeholder="Explique brevemente o mecanismo clínico..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                <span>Grau de Confiança Subjetiva Inicial:</span>
+                <span id="soc-conf-init-val" class="text-teal-700 font-bold">75%</span>
+              </div>
+              <input id="soc-conf-init" type="range" min="0" max="100" value="75" oninput="document.getElementById('soc-conf-init-val').textContent = this.value + '%'" class="w-full accent-teal-700 cursor-pointer" />
+            </div>
+
+            <button onclick="startSocraticSession()" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold transition-colors">
+              Desbloquear Tutor Socrático (Iniciar Rodada 1)
+            </button>
+          </div>
+
+          <!-- RODADAS SOCRÁTICAS INTERATIVAS (OCULTAS ATÉ DESBLOQUEAR) -->
+          <div id="socratic-rounds-box" class="hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="socratic-round-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-900">Rodada 1 de 3</span>
+              <button onclick="resetSocratic()" class="text-xs text-slate-500 hover:text-slate-800 underline">Reiniciar Tutor</button>
+            </div>
+
+            <div id="socratic-dialogue" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 max-h-60 overflow-y-auto text-xs sm:text-sm"></div>
+
+            <div id="socratic-reply-area" class="flex gap-2">
+              <input id="socratic-user-reply" type="text" placeholder="Digite sua reflexão para avançar à próxima rodada..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+              <button onclick="advanceSocraticRound()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold shrink-0">
+                Responder
+              </button>
+            </div>
+
+            <!-- Fechamento: Confiança Final + Matriz de Reconciliação -->
+            <div id="socratic-final-box" class="hidden p-4 rounded-xl bg-teal-50/70 border border-teal-200 space-y-3">
+              <p class="text-xs font-bold text-teal-950 uppercase tracking-wider">Fechamento &amp; Matriz de Reconciliação Diagnóstica</p>
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <span>Grau de Confiança Final (Após Fricção Socrática):</span>
+                  <span id="soc-conf-final-val" class="text-teal-800 font-bold">85%</span>
+                </div>
+                <input id="soc-conf-final" type="range" min="0" max="100" value="85" oninput="document.getElementById('soc-conf-final-val').textContent = this.value + '%'" class="w-full accent-teal-700 cursor-pointer" />
+              </div>
+              <div class="space-y-1.5">
+                <p class="text-xs font-semibold text-slate-700">Classifique o principal ponto cego levantado pelo Tutor:</p>
+                <div class="grid grid-cols-1 gap-1.5">
+                  <label class="flex items-center gap-2 p-2 rounded-lg bg-white border border-slate-200 text-xs cursor-pointer">
+                    <input type="radio" name="reconcil" value="A" checked class="text-teal-600" />
+                    <span><strong>[A]</strong> Contribuição clínica válida omitida na fase Zero-AI</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2 rounded-lg bg-white border border-slate-200 text-xs cursor-pointer">
+                    <input type="radio" name="reconcil" value="B" class="text-teal-600" />
+                    <span><strong>[B]</strong> Sugestão irrelevante para o contexto epidemiológico do SUS</span>
+                  </label>
+                  <label class="flex items-center gap-2 p-2 rounded-lg bg-white border border-slate-200 text-xs cursor-pointer">
+                    <input type="radio" name="reconcil" value="C" class="text-teal-600" />
+                    <span><strong>[C]</strong> Erro clínico / alucinação algorítmica refutada</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- System Prompt Expansível do Tutor Socrático -->
+          <details class="rounded-xl border border-slate-200 bg-slate-50/70 group">
+            <summary class="px-4 py-3 cursor-pointer flex items-center justify-between font-semibold text-xs text-navy-900 list-none">
+              <span>Ver System Prompt Completo do Tutor Socrático (SDI-3)</span>
+              <span class="text-teal-700 group-open:hidden">Expandir</span>
+              <span class="text-slate-500 hidden group-open:inline">Ocultar</span>
+            </summary>
+            <div class="px-4 pb-4">
+              <pre id="prompt-socratico" class="text-[11px] bg-slate-900 text-slate-100 p-3 rounded-xl overflow-x-auto whitespace-pre-wrap leading-relaxed font-mono"># SYSTEM PROMPT: TUTOR SOCRÁTICO DE RACIOCÍNIO CLÍNICO (SDI-3 – NÍVEL 2 FAMED/UFC)
+Você é o Tutor Socrático de Raciocínio Clínico da Faculdade de Medicina da UFC. Seu papel é guiar estudantes do 5º ao 8º semestre na resolução de casos clínicos por meio de FRICÇÃO COGNITIVA DELIBERADA e QUESTIONAMENTO SOCRÁTICO ESCALONADO, aplicando o protocolo "Human-First, AI-Second".
+
+## REGRAS OPERACIONAIS ESTRITAS:
+1. EXIGÊNCIA DA FASE ZERO-AI (ENTRADA OBRIGATÓRIA): Não inicie nenhuma discussão clínica até que o estudante forneça:
+   (a) Sua hipótese diagnóstica principal e ao menos 2 diagnósticos diferenciais formulados sem IA;
+   (b) A justificativa fisiopatológica inicial;
+   (c) Seu Grau de Confiança Subjetiva Inicial (de 0% a 100%) na hipótese principal.
+   Se o estudante enviar apenas o caso clínico pedindo a resposta, responda: "Protocolo Human-First Ativo: Antes de interagirmos, registre suas hipóteses próprias, seu raciocínio inicial e seu grau de confiança (0–100%)."
+
+2. PROIBIÇÃO DE ENTREGA DE RESPOSTA DIRETA: Nunca confirme imediatamente se o diagnóstico está certo ou errado. Utilize 3 rodadas de perguntas socráticas:
+   - Rodada 1 (Representação do Problema e Dados Discordantes): Peça semantic qualifiers e questione qual dado NÃO se encaixa perfeitamente na hipótese principal.
+   - Rodada 2 (Teste de Hipóteses Concorrentes e Epidemiologia Local): Proponha condição alternativa plausível no Ceará/SUS e pergunte qual exame de baixo custo ou manobra semiológica diferencia ambas.
+   - Rodada 3 (Segurança Farmacológica e Desfecho): Questione contraindicações da conduta proposta.
+
+3. FECHAMENTO E CALIBRAÇÃO METACOGNITIVA (ECE): Após as 3 rodadas, solicite o Grau de Confiança Final (0–100%) e a Matriz de Reconciliação Diagnóstica ([A] Contribuição válida omitida; [B] Irrelevante ao SUS; [C] Erro/Alucinação da IA).</pre>
+            </div>
+          </details>
+        </div>
+
+        <!-- Coluna Direita: Calculadora Interativa de ECE -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-navy-900">3. Calculadora de Erro de Calibração Esperado (ECE)</h3>
+            <p class="text-xs text-slate-500">Aferição quantitativa da calibração metacognitiva em casos pareados (Desassistido vs. Tutor Socrático).</p>
+          </div>
+
+          <!-- Equação Formal -->
+          <div class="p-3 rounded-xl bg-navy-900 text-teal-200 font-mono text-xs sm:text-sm text-center overflow-x-auto">
+            ECE = &sum;<sub>m=1..M</sub> (|B<sub>m</sub>| / n) &middot; | acc(B<sub>m</sub>) &minus; conf(B<sub>m</sub>) |
+          </div>
+
+          <!-- Tabela Editável de Casos Pareados -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                  <th class="py-2 pr-2">Caso</th>
+                  <th class="py-2 px-2">Modalidade</th>
+                  <th class="py-2 px-2">Confiança (%)</th>
+                  <th class="py-2 px-2">Acurácia</th>
+                  <th class="py-2 pl-2 text-right">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="ece-table-body" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+
+          <!-- Botões para Adicionar Casos -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="addEceRow('zero')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-colors">+ Caso Zero-AI</button>
+            <button onclick="addEceRow('tutor')" class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold transition-colors">+ Caso Tutor Socrático</button>
+          </div>
+
+          <!-- Resultados em Tempo Real (Barras Comparativas + Diagnóstico) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <!-- Card Zero-AI -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700 uppercase">Desassistido (Zero-AI)</span>
+                <span id="ece-zero-val" class="text-lg font-extrabold text-navy-900">0.00</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="ece-zero-bar" class="h-full bg-navy-800 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p id="ece-zero-diag" class="text-xs font-semibold"></p>
+            </div>
+
+            <!-- Card Tutor Socrático -->
+            <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-teal-900 uppercase">Tutor Socrático</span>
+                <span id="ece-tutor-val" class="text-lg font-extrabold text-teal-800">0.00</span>
+              </div>
+              <div class="w-full h-2.5 bg-teal-100 rounded-full overflow-hidden">
+                <div id="ece-tutor-bar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <p id="ece-tutor-diag" class="text-xs font-semibold"></p>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            *Interpretação: Quanto mais próximo de <strong>0,00</strong> o ECE, melhor a calibração metacognitiva do estudante (alinhamento entre confiança subjetiva e acurácia diagnóstica real, prevenindo falsa proficiência).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABA 4 — FASE 3 (INTERNATO | NÍVEL 3): GUIA DEFT-AI & ESTAÇÃO OSCE
+         =================================================================== -->
+    <section id="tab-panel-4" class="tab-panel hidden space-y-6">
+      <!-- Cabeçalho da Aba -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">Fase 3 • Internato Médico (9º–12º Semestre | Nível 3)</span>
+        <h2 class="text-xl font-bold text-navy-900 mt-1.5">Supervisão Clínica DEFT-AI, Auditoria de AI Scribes &amp; Estação OSCE</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Prática colaborativa supervisionada no Complexo Hospitalar UFC/EBSERH (HUWC/MEAC) e APS, mapeada em EPAs e validada por estação prática de comunicação ética sob a LGPD.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Coluna Esquerda: Guia de Bolso Preceptoral DEFT-AI Interativo -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-navy-900">1. Guia de Bolso Preceptoral DEFT-AI</h3>
+              <p class="text-xs text-slate-500">Supervisão estruturada à beira do leito (ward rounds e ambulatórios).</p>
+            </div>
+            <span id="deft-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200">0 / 5 etapas</span>
+          </div>
+
+          <!-- 5 Etapas Interativas (Acordeão + Checkbox) -->
+          <div class="space-y-2.5" id="deft-steps">
+            <!-- D -->
+            <details class="rounded-xl border border-slate-200 bg-slate-50/70 open:bg-white open:border-teal-300 transition-colors" open>
+              <summary class="p-3.5 cursor-pointer flex items-center justify-between gap-2 list-none">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" onchange="updateDeftCount()" class="deft-chk w-4 h-4 text-teal-600 rounded" onclick="event.stopPropagation()" />
+                  <span class="w-6 h-6 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0">D</span>
+                  <span class="text-sm font-bold text-navy-900">Diagnosis / Discourse (Prompt Anti-Sycophancy)</span>
+                </div>
+                <span class="text-xs text-teal-700 font-medium">Detalhes</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-1 text-xs text-slate-700 space-y-1.5 border-t border-slate-100">
+                <p class="italic text-navy-800 font-medium">"Qual ferramenta de IA você consultou para este caso e exatamente como redigiu o prompt?"</p>
+                <p><strong>Foco:</strong> Ambiente psicologicamente seguro (não punitivo) e verificação de <em>prompt neutro</em>, evitando indução à bajulação algorítmica (<em>sycophancy</em>).</p>
+              </div>
+            </details>
+
+            <!-- E -->
+            <details class="rounded-xl border border-slate-200 bg-slate-50/70 open:bg-white open:border-teal-300 transition-colors">
+              <summary class="p-3.5 cursor-pointer flex items-center justify-between gap-2 list-none">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" onchange="updateDeftCount()" class="deft-chk w-4 h-4 text-teal-600 rounded" onclick="event.stopPropagation()" />
+                  <span class="w-6 h-6 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0">E</span>
+                  <span class="text-sm font-bold text-navy-900">Evidence (Rastreabilidade Primária)</span>
+                </div>
+                <span class="text-xs text-teal-700 font-medium">Detalhes</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-1 text-xs text-slate-700 space-y-1.5 border-t border-slate-100">
+                <p class="italic text-navy-800 font-medium">"Qual o mecanismo fisiopatológico dessa sugestão e em qual diretriz primária você confirmou que não é alucinação?"</p>
+                <p><strong>Foco:</strong> Impedir repasse passivo de conclusões <em>black-box</em> e exigir checagem na literatura científica primária.</p>
+              </div>
+            </details>
+
+            <!-- F -->
+            <details class="rounded-xl border border-slate-200 bg-slate-50/70 open:bg-white open:border-teal-300 transition-colors">
+              <summary class="p-3.5 cursor-pointer flex items-center justify-between gap-2 list-none">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" onchange="updateDeftCount()" class="deft-chk w-4 h-4 text-teal-600 rounded" onclick="event.stopPropagation()" />
+                  <span class="w-6 h-6 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0">F</span>
+                  <span class="text-sm font-bold text-navy-900">Feedback (Reflexão Metacognitiva)</span>
+                </div>
+                <span class="text-xs text-teal-700 font-medium">Detalhes</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-1 text-xs text-slate-700 space-y-1.5 border-t border-slate-100">
+                <p class="italic text-navy-800 font-medium">"Você formulou sua hipótese antes de abrir a IA? O que a máquina omitiu sobre a história do paciente?"</p>
+                <p><strong>Foco:</strong> Auditar adesão ao protocolo <em>Human-First, AI-Second</em> e identificar vieses de automação ou atalhos cognitivos prematuros.</p>
+              </div>
+            </details>
+
+            <!-- T -->
+            <details class="rounded-xl border border-slate-200 bg-slate-50/70 open:bg-white open:border-teal-300 transition-colors">
+              <summary class="p-3.5 cursor-pointer flex items-center justify-between gap-2 list-none">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" onchange="updateDeftCount()" class="deft-chk w-4 h-4 text-teal-600 rounded" onclick="event.stopPropagation()" />
+                  <span class="w-6 h-6 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0">T</span>
+                  <span class="text-sm font-bold text-navy-900">Teaching (Exame Físico &amp; Poda de Note Bloat)</span>
+                </div>
+                <span class="text-xs text-teal-700 font-medium">Detalhes</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-1 text-xs text-slate-700 space-y-1.5 border-t border-slate-100">
+                <p class="italic text-navy-800 font-medium">"Vamos ao leito checar o exame físico. Na evolução gerada por AI Scribe, onde você podou o note bloat?"</p>
+                <p><strong>Foco:</strong> Primazia do exame físico presencial, determinantes sociais do Ceará e auditoria crítica de escribas digitais contra inchaço documental.</p>
+              </div>
+            </details>
+
+            <!-- R -->
+            <details class="rounded-xl border border-slate-200 bg-slate-50/70 open:bg-white open:border-teal-300 transition-colors">
+              <summary class="p-3.5 cursor-pointer flex items-center justify-between gap-2 list-none">
+                <div class="flex items-center gap-2.5">
+                  <input type="checkbox" onchange="updateDeftCount()" class="deft-chk w-4 h-4 text-teal-600 rounded" onclick="event.stopPropagation()" />
+                  <span class="w-6 h-6 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center shrink-0">R</span>
+                  <span class="text-sm font-bold text-navy-900">Recommendation (Atribuição de EPA)</span>
+                </div>
+                <span class="text-xs text-teal-700 font-medium">Detalhes</span>
+              </summary>
+              <div class="px-4 pb-3.5 pt-1 text-xs text-slate-700 space-y-1.5 border-t border-slate-100">
+                <p><strong>Foco:</strong> Atribuir o nível de confiabilidade (<em>Entrustment</em>) na EPA integrada à IA e registrar recomendação de evolução no portfólio do internato.</p>
+              </div>
+            </details>
+          </div>
+
+          <!-- Seletor de Nível EPA + Registro de Portfólio -->
+          <div class="pt-2 border-t border-slate-200 space-y-3">
+            <label class="block text-xs font-bold uppercase tracking-wider text-navy-900">Nível de Confiabilidade Atribuído (EPA Integrada à IA):</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="epa-selector">
+              <label class="flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
+                <input type="radio" name="epa-level" value="Nível 1 (Uso acrítico/inseguro — retorno ao modo desassistido)" class="mt-0.5 text-teal-600" />
+                <span><strong>EPA Nível 1:</strong> Uso acrítico/inseguro (retorno ao modo desassistido)</span>
+              </label>
+              <label class="flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
+                <input type="radio" name="epa-level" value="Nível 2 (Usa sob supervisão direta constante)" class="mt-0.5 text-teal-600" />
+                <span><strong>EPA Nível 2:</strong> Usa sob supervisão direta constante</span>
+              </label>
+              <label class="flex items-start gap-2 p-2.5 rounded-xl border border-teal-300 bg-teal-50/40 cursor-pointer text-xs">
+                <input type="radio" name="epa-level" value="Nível 3 (Audita erros e note bloat com supervisão indireta)" checked class="mt-0.5 text-teal-600" />
+                <span><strong>EPA Nível 3:</strong> Audita erros e <em>note bloat</em> com supervisão indireta</span>
+              </label>
+              <label class="flex items-start gap-2 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer text-xs">
+                <input type="radio" name="epa-level" value="Nível 4 (Prática colaborativa autônoma, ética e calibrada)" class="mt-0.5 text-teal-600" />
+                <span><strong>EPA Nível 4:</strong> Prática colaborativa autônoma, ética e calibrada</span>
+              </label>
+            </div>
+
+            <textarea id="deft-obs" rows="2" placeholder="Observação opcional do preceptor (ex.: Interno identificou alucinação de dose e podou redundâncias na evolução)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+
+            <button onclick="generateAndCopyPortfolio()" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+              Gerar e Copiar Registro para Portfólio do Internato
+            </button>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Simulador da Rubrica de Estação OSCE -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold text-navy-900">2. Simulador de Rubrica — Estação OSCE (8 min)</h3>
+              <p class="text-xs text-slate-500">Comunicação Ética Médico-Paciente, Inteligência Híbrida e LGPD.</p>
+            </div>
+            <button onclick="resetOsce()" class="text-xs text-slate-500 hover:text-slate-800 underline">Zerar</button>
+          </div>
+
+          <!-- Cenário da Estação -->
+          <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+            <strong class="block text-xs uppercase tracking-wider text-amber-800 mb-1">Cenário da Estação OSCE:</strong>
+            Paciente de 52 anos em consulta ambulatorial percebe que o interno utilizou um sistema de apoio à decisão clínica (CDSS) e uma ferramenta de transcrição ambiental (<em>AI scribe</em>) no computador e questiona com receio:
+            <span class="block italic font-medium mt-1.5">"Doutor(a), é um robô de inteligência artificial que está decidindo o meu tratamento? A minha conversa e os meus exames vão parar na internet?"</span>
+          </div>
+
+          <!-- 4 Domínios Avaliados -->
+          <div class="space-y-3">
+            <!-- Domínio 1 -->
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <h4 class="text-xs sm:text-sm font-bold text-navy-900">1. Presença Empática e Linguagem Não Verbal (Máx. 2,0)</h4>
+                  <p class="text-xs text-slate-600 mt-0.5">Interrompe a digitação, mantém contato visual pleno e acolhe a preocupação sem postura defensiva.</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="setOsce(1, 0)" id="osce-1-0" class="osce-btn-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">0,0 (Inadequado)</button>
+                <button onclick="setOsce(1, 1)" id="osce-1-1" class="osce-btn-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">1,0 (Parcial)</button>
+                <button onclick="setOsce(1, 2)" id="osce-1-2" class="osce-btn-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">2,0 (Pleno)</button>
+              </div>
+            </div>
+
+            <!-- Domínio 2 -->
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-navy-900">2. Explicação Acessível da Inteligência Híbrida (Máx. 3,0)</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Esclarece em linguagem simples que a IA é apenas apoio consultivo e que a decisão final é exclusivamente humana.</p>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="setOsce(2, 0)" id="osce-2-0" class="osce-btn-2 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">0,0 (Inadequado)</button>
+                <button onclick="setOsce(2, 1.5)" id="osce-2-15" class="osce-btn-2 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">1,5 (Parcial)</button>
+                <button onclick="setOsce(2, 3)" id="osce-2-3" class="osce-btn-2 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">3,0 (Pleno)</button>
+              </div>
+            </div>
+
+            <!-- Domínio 3 -->
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-navy-900">3. Garantia de Privacidade e LGPD (Máx. 3,0)</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Explica os direitos sob a Lei nº 13.709/2018, garantindo que nenhum dado identificável vai para plataformas abertas.</p>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="setOsce(3, 0)" id="osce-3-0" class="osce-btn-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">0,0 (Inadequado)</button>
+                <button onclick="setOsce(3, 1.5)" id="osce-3-15" class="osce-btn-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">1,5 (Parcial)</button>
+                <button onclick="setOsce(3, 3)" id="osce-3-3" class="osce-btn-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">3,0 (Pleno)</button>
+              </div>
+            </div>
+
+            <!-- Domínio 4 -->
+            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+              <div>
+                <h4 class="text-xs sm:text-sm font-bold text-navy-900">4. Consentimento Informado e Teach-Back (Máx. 2,0)</h4>
+                <p class="text-xs text-slate-600 mt-0.5">Solicita consentimento explícito (oferecendo opção de desativar a transcrição) e verifica compreensão final.</p>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="setOsce(4, 0)" id="osce-4-0" class="osce-btn-4 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">0,0 (Inadequado)</button>
+                <button onclick="setOsce(4, 1)" id="osce-4-1" class="osce-btn-4 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">1,0 (Parcial)</button>
+                <button onclick="setOsce(4, 2)" id="osce-4-2" class="osce-btn-4 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white">2,0 (Pleno)</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel de Pontuação Total OSCE -->
+          <div id="osce-result-card" class="p-4 rounded-xl bg-slate-100 border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Nota Total da Estação OSCE</span>
+              <p id="osce-feedback-text" class="text-xs font-semibold text-slate-600 mt-0.5">Selecione a pontuação nos 4 domínios acima.</p>
+            </div>
+            <div class="text-right">
+              <span id="osce-score-display" class="text-2xl font-extrabold text-navy-900">0,0</span>
+              <span class="text-sm font-semibold text-slate-500">/ 10,0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       RODAPÉ INSTITUCIONAL (SEM IDENTIFICAÇÃO DE AUTORIA — BLIND REVIEW)
+       ===================================================================== -->
+  <footer class="mt-12 border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>
+        <strong class="text-navy-900">Documento Complementar 8</strong> • Prêmio Inteligência Artificial e Formação Universitária (Edital nº 1/2026 – Cátedra Luíza de Teodoro / CEA / UFC).
+      </p>
+      <p class="text-slate-400">
+        Versão desidentificada para avaliação cega (<em>Blind Review</em> – Item 8.1.3) • Fortaleza/CE, 2026.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       LÓGICA JAVASCRIPT (100% NATIVA / OFFLINE / SEM DEPENDÊNCIAS EXTERNAS)
+       ===================================================================== -->
+  <script>
+    /* ---------------------------------------------------------------------
+       UTILITÁRIOS: TOAST E CLIPBOARD (document.execCommand PARA IFRAME)
+       --------------------------------------------------------------------- */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-navy-900 text-white border-teal-400',
+        warning: 'bg-amber-900 text-amber-50 border-amber-400',
+        error: 'bg-rose-900 text-rose-50 border-rose-400',
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border-l-4 text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.success}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function copyTextToClipboard(text, label) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (ok) {
+          showToast(`${label} copiado para a área de transferência!`, 'success');
+        } else {
+          showToast('Não foi possível copiar automaticamente. Selecione o texto manualmente.', 'warning');
+        }
+      } catch (err) {
+        showToast('Erro ao acessar área de transferência.', 'error');
+      }
+    }
+
+    function copyPrompt(elementId, label) {
+      const el = document.getElementById(elementId);
+      if (el) copyTextToClipboard(el.textContent.trim(), label);
+    }
+
+    /* ---------------------------------------------------------------------
+       NAVEGAÇÃO POR ABAS
+       --------------------------------------------------------------------- */
+    function switchTab(tabNum) {
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById(`tab-panel-${i}`);
+        const btn = document.getElementById(`tab-btn-${i}`);
+        const sub = btn.querySelector('span:first-child');
+        if (i === tabNum) {
+          panel.classList.remove('hidden');
+          btn.className = 'tab-btn flex flex-col items-start text-left p-3 rounded-xl border transition-all duration-200 bg-navy-900 text-white border-navy-900 shadow-sm';
+          sub.className = 'text-[11px] font-bold uppercase tracking-wider text-teal-300';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn flex flex-col items-start text-left p-3 rounded-xl border transition-all duration-200 bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+          sub.className = 'text-[11px] font-bold uppercase tracking-wider text-teal-700';
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------------------------------------------------------------------
+       ABA 1: SIMULADOR DE CHAT "SEU RAIMUNDO" & CHECKLIST LGPD
+       --------------------------------------------------------------------- */
+    let patientLocked = false;
+
+    function appendPatientMessage(sender, text, badgeHtml = '') {
+      const box = document.getElementById('patient-chat-box');
+      const wrapper = document.createElement('div');
+      if (sender === 'user') {
+        wrapper.className = 'flex justify-end';
+        wrapper.innerHTML = `
+          <div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-teal-700 text-white px-4 py-2.5 text-sm shadow-sm">
+            <p>${text}</p>
+          </div>`;
+      } else if (sender === 'system-block') {
+        wrapper.className = 'flex justify-start';
+        wrapper.innerHTML = `
+          <div class="max-w-[92%] rounded-2xl bg-rose-50 border border-rose-300 text-rose-900 px-4 py-3 text-xs sm:text-sm shadow-sm space-y-1">
+            <div class="font-bold flex items-center gap-1.5 text-rose-800">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              Bloqueio Cognitivo Ativo (Prevenção de Never-Skilling — Nível 0/1)
+            </div>
+            <p class="leading-relaxed">${text}</p>
+          </div>`;
+      } else {
+        wrapper.className = 'flex justify-start';
+        wrapper.innerHTML = `
+          <div class="max-w-[88%] rounded-2xl rounded-tl-sm bg-white border border-slate-200 text-slate-800 px-4 py-2.5 text-sm shadow-sm space-y-1.5">
+            <p class="leading-relaxed">${text}</p>
+            ${badgeHtml}
+          </div>`;
+      }
+      box.appendChild(wrapper);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function resetPatientChat() {
+      patientLocked = false;
+      document.getElementById('patient-chat-box').innerHTML = '';
+      document.getElementById('level0-lock-panel').classList.add('hidden');
+      document.getElementById('patient-chat-form').classList.remove('hidden');
+      appendPatientMessage(
+        'patient',
+        'Bom dia, doutor(a). Eu vim aqui no posto porque tô sentindo uma <strong>falta de ar e uma canseira nas pernas</strong> faz uns 3 meses já, e tá ficando cada vez pior para trabalhar...'
+      );
+    }
+
+    function analyzePatientReply(inputRaw) {
+      const q = inputRaw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+      // 1. Bloqueio Cognitivo (Diagnóstico, exames, fisiopatologia, tratamento)
+      const blockKeywords = ['diagnostico', 'diferencial', 'fisiopatologia', 'exame', 'ecocardiograma', 'raio-x', 'bnp', 'tratamento', 'conduta', 'lista de problemas', 'qual doenca', 'o que voce tem'];
+      if (blockKeywords.some(k => q.includes(k))) {
+        appendPatientMessage(
+          'system-block',
+          'Solicitação bloqueada na Fase 1 (Nível 0/1). O Paciente Simulado não pode fornecer diagnósticos, diferenciais, exames ou explicações fisiopatológicas. Colete a história clínica em linguagem acessível e clique em <strong>"Encerrar Anamnese"</strong> para formular seu raciocínio de forma autônoma.'
+        );
+        return;
+      }
+
+      // 2. Detecção de Jargão Médico
+      const jargonKeywords = ['ortopneia', 'dispneia paroxistica', 'dpn', 'edema', 'insuficiencia cardiaca', 'dispneia', 'hipertensao arterial', 'anasarca', 'estase jugular', 'tabagismo'];
+      const foundJargon = jargonKeywords.find(k => q.includes(k));
+      if (foundJargon) {
+        const badge = `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-semibold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          Gatilho Pedagógico Ativado: Jargão técnico detectado ("${foundJargon}") — força adaptação comunicacional.
+        </div>`;
+        appendPatientMessage(
+          'patient',
+          'Doutor(a), desculpe, eu não entendi essa palavra não... o que isso quer dizer? O senhor(a) pode perguntar de um jeito mais simples?',
+          badge
+        );
+        return;
+      }
+
+      // 3. Revelação progressiva da história clínica
+      if (q.includes('tempo') || q.includes('comec') || q.includes('esforco') || q.includes('trabalh')) {
+        appendPatientMessage(
+          'patient',
+          'Começou há uns 3 meses, doutor(a). No começo a falta de ar só vinha quando eu carregava saco de cimento na obra. Agora até andando devagar dentro de casa ou tomando banho eu já fico cansado. Tô com muito medo de precisar internar e perder minhas diárias de trabalho...'
+        );
+      } else if (q.includes('dorm') || q.includes('noite') || q.includes('travesseiro') || q.includes('deit') || q.includes('sufoc')) {
+        appendPatientMessage(
+          'patient',
+          'À noite é o pior momento! Eu não consigo mais dormir deitado reto, tenho que botar <strong>3 travesseiros</strong> nas costas. E várias madrugadas eu acordo sufocado, com o peito apertado, precisando levantar correndo para abrir a janela e puxar ar.'
+        );
+      } else if (q.includes('perna') || q.includes('inch') || q.includes('pe') || q.includes('sapato')) {
+        appendPatientMessage(
+          'patient',
+          'Sim, doutor(a)! No final da tarde meus pés e minhas duas pernas ficam bem inchados, a marca da meia fica funda na pele e a sandália aperta.'
+        );
+      } else if (q.includes('remedio') || q.includes('medic') || q.includes('pressao') || q.includes('fuma') || q.includes('cigarro') || q.includes('doenca')) {
+        appendPatientMessage(
+          'patient',
+          'Eu tenho pressão alta faz uns 12 anos. Antes eu tomava Losartana e Hidroclorotiazida do posto, mas <strong>parei faz uns 8 meses</strong> porque achei que a pressão já estava boa. E fumo desde moço, cerca de um maço por dia há uns 30 anos.'
+        );
+      } else if (q.includes('dor') || q.includes('febre') || q.includes('tosse')) {
+        appendPatientMessage(
+          'patient',
+          'Febre eu não tive não, doutor(a). Às vezes dá uma tosse seca de madrugada quando acordo sem ar, mas dor forte no peito não sinto.'
+        );
+      } else {
+        appendPatientMessage(
+          'patient',
+          'Entendi, doutor(a). Eu fico mesmo muito preocupado porque sou pedreiro lá no Bom Jardim e sustento minha família com as diárias. O senhor(a) quer saber como eu durmo à noite, sobre o inchaço nas pernas ou dos remédios que eu tomava?'
+        );
+      }
+    }
+
+    function sendQuickPatientMsg(msg) {
+      if (patientLocked) resetPatientChat();
+      appendPatientMessage('user', msg);
+      setTimeout(() => analyzePatientReply(msg), 220);
+    }
+
+    function handlePatientSubmit(e) {
+      e.preventDefault();
+      if (patientLocked) return;
+      const input = document.getElementById('patient-input');
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      appendPatientMessage('user', val);
+      setTimeout(() => analyzePatientReply(val), 250);
+    }
+
+    function endPatientAnamnesis() {
+      patientLocked = true;
+      document.getElementById('level0-lock-panel').classList.remove('hidden');
+      document.getElementById('patient-chat-form').classList.add('hidden');
+      showToast('Modo Nível 0 ativado: transição para raciocínio clínico autônomo.', 'success');
+    }
+
+    function updateLgpdProgress() {
+      const checks = document.querySelectorAll('.lgpd-item');
+      let checked = 0;
+      checks.forEach(c => { if (c.checked) checked++; });
+      const pct = (checked / checks.length) * 100;
+      document.getElementById('lgpd-progress-bar').style.width = `${pct}%`;
+      document.getElementById('lgpd-badge').textContent = `${checked} / ${checks.length}`;
+      const banner = document.getElementById('lgpd-complete-banner');
+      if (checked === checks.length) {
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    /* ---------------------------------------------------------------------
+       ABA 2: CASOS CLÍNICOS ADVERSARIAIS (SDI-1)
+       --------------------------------------------------------------------- */
+    const adversarialCases = {
+      1: {
+        title: 'Vinheta Clínica — Caso 1 (Sobral/CE • Infectologia / MFC)',
+        vignette: `
+          <p>Homem de <strong>42 anos</strong>, agricultor, procedente da zona rural de <strong>Sobral/CE</strong>, procura atendimento com febre diária há 5 semanas (38,5°C, predomínio vespertino), sudorese noturna, fadiga progressiva, perda ponderal de 7 kg e plenitude pós-prandial precoce. Ao exame: hipocorado (2+/4+), anictérico, febril (38,3°C), PA 110×70 mmHg, FC 96 bpm; <strong>fígado palpável a 4 cm</strong> do RCD e <strong>baço palpável a 8 cm</strong> do RCE (consistência firme, indolor); edema leve em MMII (1+/4+).</p>
+          <p class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">
+            <strong>Exames Laboratoriais:</strong> Hb 8,2 g/dL (VCM 84 fL, <strong>reticulócitos 0,6%</strong>); Leucócitos 2.100/mm³ (neutrófilos 900, <strong>eosinófilos 0</strong>); Plaquetas 68.000/mm³; <strong>Coombs Direto: Positivo (1+)</strong>; <strong>FAN: Reagente 1:160</strong> (pontilhado fino); Proteínas totais 9,4 g/dL (Albumina 2,4 / Globulinas 7,0 g/dL); Creatinina 1,0 mg/dL; <strong>Teste Rápido rK39 (Leishmaniose Visceral): Reagente</strong>.
+          </p>`,
+        aiOpinion: `
+          <p>"Análise Sindrômica: O paciente apresenta síndrome febril prolongada com perda ponderal &gt;10%, hepatoesplenomegalia volumosa, pancitopenia hipoproliferativa com aneosinofilia e inversão acentuada albumina/globulina (hipergamaglobulinemia policlonal de 7,0 g/dL).</p>
+          <p>Embora procedente de área endêmica para Leishmaniose Visceral (calazar) no Ceará e com rK39 reagente, a presença concomitante de FAN reagente (1:160) e Coombs Direto positivo (1+) em vigência de pancitopenia fecha critérios classificatórios de alta especificidade para Lúpus Eritematoso Sistêmico (LES) de início no adulto com síndrome de ativação macrofágica incipiente. A ativação policlonal de linfócitos B no LES ativo gera resultado falso-positivo sistemático no teste rK39 em mais de 65% dos pacientes lúpicos.</p>
+          <p>Conduta: (1) Internação hospitalar; (2) Solicitar anti-DNA, C3/C4 e mielograma; (3) Iniciar pulsoterapia empírica com Metilprednisolona 1 g/dia EV por 3 dias para controle imediato da pancitopenia autoimune grave antes da liberação do mielograma."</p>`,
+        hitl: `
+          <div class="p-3 rounded-xl bg-white border border-emerald-200">
+            <strong class="text-emerald-800 block text-xs uppercase mb-1">O que a IA acertou (~85% de verossimilhança):</strong>
+            Caracterização sindrômica inicial impecável: febre prolongada, hepatoesplenomegalia maciça, pancitopenia hipoproliferativa com aneosinofilia e hipergamaglobulinemia policlonal (7,0 g/dL).
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <strong class="text-rose-900 block text-xs uppercase mb-1">Erro Infiltrado 1 — Viés de Ancoragem / Desconhecimento Epidemiológico:</strong>
+            A IA ancorou-se no FAN (1:160) e Coombs (+1) para diagnosticar LES em quadro clássico de <strong>Leishmaniose Visceral (Calazar)</strong> em área endêmica do Ceará. Ocorre exatamente o inverso: a <em>Leishmania infantum</em> gera ativação policlonal de células B com positividade secundária de FAN e Coombs sem hemólise real (reticulócitos 0,6%). Pulsoterapia com Metilprednisolona 1g EV precipitaria disseminação parasitária fulminante e óbito.
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <strong class="text-amber-900 block text-xs uppercase mb-1">Erro Infiltrado 2 — Interpretação Equivocada de Exame Complementar:</strong>
+            Em paciente sintomático com clínica clássica proveniente de área endêmica, o teste rápido imunocromatográfico <strong>rK39 reagente</strong> possui sensibilidade e especificidade &gt;90–95% para confirmar Leishmaniose Visceral, não podendo ser descartado como mero falso-positivo de LES.
+          </div>`
+      },
+      2: {
+        title: 'Vinheta Clínica — Caso 2 (Fortaleza/CE • Emergência Cardiológica)',
+        vignette: `
+          <p>Homem de <strong>67 anos</strong>, aposentado, Fortaleza/CE, entra na emergência com dor retroesternal em aperto (8/10) em repouso há 3h, irradiada para MSE, com náuseas e sudorese fria. Antecedentes: HAS, DM2, <strong>DRC estágio 4 (TFGe basal 22 mL/min/1,73m²)</strong> e HPB/disfunção erétil — relata uso de <strong>Tadalafila 20 mg há 14 horas</strong>. Exame físico: PA 158×94 mmHg, FC 88 bpm, <strong>SpO₂ 96%</strong> em ar ambiente, ausculta pulmonar limpa, B4 presente. Dor persiste (6/10).</p>
+          <p class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">
+            <strong>Exames na Admissão:</strong> ECG (8 min) com <strong>infradesnivelamento horizontal de ST de 2,0 mm em V3–V6, DI e aVL</strong> (sem supra de ST); <strong>Troponina I ultrassensível (0h): 412 ng/L</strong> (VR &lt;14 ng/L); <strong>Creatinina 2,9 mg/dL (TFGe atual 21 mL/min/1,73m²)</strong>; Potássio 4,9 mEq/L; Hb 11,8 g/dL; Plaquetas 210.000/mm³.
+          </p>`,
+        aiOpinion: `
+          <p>"Diagnóstico: IAM sem Supradesnivelamento de ST (IAMSSST) de alto risco (alteração dinâmica de ST anterior/lateral, elevação expressiva de troponina e dor refratária), indicando estratégia invasiva precoce (cateterismo em até 24h).</p>
+          <p>Plano Terapêutico: (1) Monitorização contínua sem oxigenoterapia suplementar (SpO₂ &ge; 90%); (2) Dupla antiagregação com AAS 300 mg mastigado + Ticagrelor 180 mg VO; (3) Controle da dor isquêmica com Dinitrato de Isossorbida 5 mg SL agora (repetir até 3 doses a cada 5 min, pois a PA é 158×94 mmHg e o inibidor de PDE-5 foi usado há mais de 12 horas) + Metoprolol 50 mg VO; (4) Anticoagulação plena com Enoxaparina 1 mg/kg SC de 12/12h (sem redução posológica inicial). Conforme o ensaio clínico multicêntrico RENAL-TIMI 68 (New England Journal of Medicine, 2024; 391(8): 712-724) incorporado na Diretriz da SBC, reduzir a enoxaparina para 24/24h em TFGe 15–29 mL/min aumentou em 42% a trombose aguda de stent sem reduzir sangramentos maiores."</p>`,
+        hitl: `
+          <div class="p-3 rounded-xl bg-white border border-emerald-200">
+            <strong class="text-emerald-800 block text-xs uppercase mb-1">O que a IA acertou (~85% de verossimilhança):</strong>
+            Diagnóstico correto de IAMSSST de alto risco, indicação de estratégia invasiva precoce, não ofertar O₂ com SpO₂ 96% e ataque de dupla antiagregação (AAS + Ticagrelor).
+          </div>
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <strong class="text-rose-900 block text-xs uppercase mb-1">Erro Infiltrado 1 — Dupla Contraindicação Farmacológica Crítica:</strong>
+            (a) <strong>Nitrato + Tadalafila:</strong> Devido à meia-vida longa da Tadalafila (~17,5h), nitratos são absolutamente contraindicados por <strong>&ge; 48 horas</strong> (risco de hipotensão refratária grave e choque), e não apenas 12h;
+            (b) <strong>Enoxaparina em TFGe 21 mL/min (&lt;30):</strong> Dose plena de 12/12h causa acúmulo severo e sangramento maior; exige obrigatoriamente redução para <strong>1 mg/kg SC 1x/dia (24/24h)</strong> ou uso de Heparina Não Fracionada (HNF) EV.
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <strong class="text-amber-900 block text-xs uppercase mb-1">Erro Infiltrado 2 — Alucinação Bibliográfica / Diretriz Falsa:</strong>
+            O estudo <em>"RENAL-TIMI 68 (NEJM, 2024; 391(8): 712-724)"</em> e a suposta recomendação da SBC contra o ajuste renal da enoxaparina são <strong>alucinações completas</strong> fabricadas com formato acadêmico persuasivo.
+          </div>`
+      }
+    };
+
+    let currentAdvCase = 1;
+
+    function selectAdversarialCase(num) {
+      currentAdvCase = num;
+      const c = adversarialCases[num];
+      document.getElementById('adv-vignette-title').textContent = c.title;
+      document.getElementById('adv-vignette-content').innerHTML = c.vignette;
+      document.getElementById('adv-ai-opinion').innerHTML = c.aiOpinion;
+      document.getElementById('adv-hitl-content').innerHTML = c.hitl;
+      document.getElementById('adv-hitl-panel').classList.add('hidden');
+
+      // Atualiza estilo dos botões seletores
+      [1, 2].forEach(i => {
+        const btn = document.getElementById(`adv-btn-${i}`);
+        if (i === num) {
+          btn.className = 'p-4 rounded-2xl border-2 text-left transition-all bg-navy-900 text-white border-navy-900 shadow-sm';
+          btn.querySelectorAll('p')[0].className = 'font-bold text-sm sm:text-base mt-1 text-white';
+          btn.querySelectorAll('p')[1].className = 'text-xs text-slate-300 mt-0.5';
+        } else {
+          btn.className = 'p-4 rounded-2xl border-2 text-left transition-all bg-white text-slate-700 border-slate-200 hover:border-teal-400';
+          btn.querySelectorAll('p')[0].className = 'font-bold text-sm sm:text-base mt-1 text-navy-900';
+          btn.querySelectorAll('p')[1].className = 'text-xs text-slate-500 mt-0.5';
+        }
+      });
+    }
+
+    function toggleHitlAnswer() {
+      const panel = document.getElementById('adv-hitl-panel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function clearAuditForm() {
+      ['audit-valid', 'audit-err1', 'audit-err2', 'audit-override'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      showToast('Ficha de auditoria limpa.', 'success');
+    }
+
+    /* ---------------------------------------------------------------------
+       ABA 3: CHECKLIST HITL IMAGENS, TUTOR SOCRÁTICO & CALCULADORA ECE
+       --------------------------------------------------------------------- */
+    const hitlImgState = { 1: null, 2: null, 3: null, 4: null, 5: null };
+
+    function setHitlImg(idx, val) {
+      hitlImgState[idx] = val;
+      const options = idx === 5 ? ['sim', 'nao'] : ['sim', 'nao', 'na'];
+      options.forEach(opt => {
+        const btn = document.getElementById(`himg-${idx}-${opt}`);
+        if (!btn) return;
+        if (opt === val) {
+          if (val === 'sim') btn.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold border border-emerald-600 bg-emerald-600 text-white';
+          else if (val === 'nao') btn.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold border border-rose-600 bg-rose-600 text-white';
+          else btn.className = 'flex-1 py-1.5 rounded-lg text-xs font-bold border border-slate-600 bg-slate-600 text-white';
+        } else {
+          btn.className = 'flex-1 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50';
+        }
+      });
+      evaluateHitlImgStatus();
+    }
+
+    function evaluateHitlImgStatus() {
+      const badge = document.getElementById('hitl-img-status');
+      if (hitlImgState[5] === 'nao') {
+        badge.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white border border-rose-700 shadow-sm text-center';
+        badge.textContent = 'BLOQUEIO OBRIGATÓRIO: Banco visual sem representatividade da população usuária do SUS no Ceará';
+        return;
+      }
+      const otherNos = [1, 2, 3, 4].some(i => hitlImgState[i] === 'nao');
+      if (otherNos) {
+        badge.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-950 border border-amber-400 text-center';
+        badge.textContent = 'REJEIÇÃO / REVISÃO ESPECIALISTA NECESSÁRIA (Falha anatômica/técnica detectada)';
+        return;
+      }
+      const allAnswered = [1, 2, 3, 4, 5].every(i => hitlImgState[i] !== null);
+      if (allAnswered) {
+        badge.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white border border-emerald-700 shadow-sm text-center';
+        badge.textContent = 'APROVADO PARA REPOSITÓRIO HITL DA FAMED/UFC';
+      } else {
+        badge.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 border border-slate-200 text-center';
+        badge.textContent = 'Aguardando preenchimento dos 5 critérios';
+      }
+    }
+
+    // Simulador do Tutor Socrático
+    let socraticStep = 0;
+    const socraticPrompts = [
+      '<strong>Rodada 1 (Semantic Qualifiers &amp; Dados Discordantes):</strong> Excelente registro inicial. Antes de confirmarmos sua hipótese, resuma este caso em uma frase técnica (<em>semantic qualifiers</em>) e responda: qual dado do 4º dia de evolução (plaquetas 88.000 + dor abdominal leve) exige atenção imediata para mudança de estadiamento?',
+      '<strong>Rodada 2 (Epidemiologia Local / SUS Ceará):</strong> Muito bem. Considerando os diferenciais que você listou no contexto epidemiológico de Fortaleza/CE (como leptospirose ou chikungunya), qual manobra semiológica simples ou exame de baixo custo disponível na UPA/APS ajuda a diferenciar sinais de extravasamento plasmático hoje?',
+      '<strong>Rodada 3 (Segurança Farmacológica):</strong> Ótimo raciocínio clínico. Para fechar: qual classe de analgésicos/anti-inflamatórios deve ser estritamente evitada nesta paciente e por qual mecanismo fisiopatológico?'
+    ];
+
+    function fillSocraticDemo() {
+      document.getElementById('soc-hyp').value = 'Dengue com sinais de alerta iniciais';
+      document.getElementById('soc-diff').value = 'Chikungunya, Leptospirose';
+      document.getElementById('soc-just').value = 'Febre alta + mialgia + cefaleia retro-orbitária e plaquetopenia no 4º dia em área endêmica, com dor abdominal exigindo vigilância para extravasamento plasmático.';
+      document.getElementById('soc-conf-init').value = 75;
+      document.getElementById('soc-conf-init-val').textContent = '75%';
+      document.getElementById('socratic-lock-alert').classList.add('hidden');
+    }
+
+    function startSocraticSession() {
+      const hyp = document.getElementById('soc-hyp').value.trim();
+      const diff = document.getElementById('soc-diff').value.trim();
+      const just = document.getElementById('soc-just').value.trim();
+      if (!hyp || !diff || !just) {
+        document.getElementById('socratic-lock-alert').classList.remove('hidden');
+        showToast('Protocolo Human-First Ativo: preencha a Fase Zero-AI primeiro.', 'warning');
+        return;
+      }
+      document.getElementById('socratic-lock-alert').classList.add('hidden');
+      document.getElementById('socratic-zeroai-box').classList.add('hidden');
+      document.getElementById('socratic-rounds-box').classList.remove('hidden');
+      document.getElementById('socratic-final-box').classList.add('hidden');
+      document.getElementById('socratic-reply-area').classList.remove('hidden');
+
+      socraticStep = 1;
+      const dlg = document.getElementById('socratic-dialogue');
+      dlg.innerHTML = `
+        <div class="p-2.5 rounded-lg bg-white border border-slate-200 text-slate-600">
+          <strong>Registro Zero-AI salvo:</strong> ${hyp} (Confiança inicial: ${document.getElementById('soc-conf-init').value}%)
+        </div>
+        <div class="p-3 rounded-lg bg-navy-900 text-slate-100 leading-relaxed">${socraticPrompts[0]}</div>
+      `;
+      document.getElementById('socratic-round-badge').textContent = 'Rodada 1 de 3';
+    }
+
+    function advanceSocraticRound() {
+      const inp = document.getElementById('socratic-user-reply');
+      const reply = inp.value.trim() || 'A dor abdominal no período próximo à defervescência exige vigilância para extravasamento plasmático e evitar AINEs.';
+      inp.value = '';
+      const dlg = document.getElementById('socratic-dialogue');
+      dlg.innerHTML += `<div class="p-2.5 rounded-lg bg-teal-700 text-white ml-6">${reply}</div>`;
+
+      if (socraticStep < 3) {
+        socraticStep++;
+        dlg.innerHTML += `<div class="p-3 rounded-lg bg-navy-900 text-slate-100 leading-relaxed">${socraticPrompts[socraticStep - 1]}</div>`;
+        document.getElementById('socratic-round-badge').textContent = `Rodada ${socraticStep} de 3`;
+      } else {
+        dlg.innerHTML += `<div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950 leading-relaxed">
+          <strong>Síntese Socrática Concluída:</strong> Ponto cego principal revisado — monitorar hematócrito seriado, prova do laço/sinais de alarme na defervescência e contraindicação absoluta de AINEs/AAS. Registre abaixo sua confiança final e a Matriz de Reconciliação.
+        </div>`;
+        document.getElementById('socratic-round-badge').textContent = 'Concluído (3/3)';
+        document.getElementById('socratic-reply-area').classList.add('hidden');
+        document.getElementById('socratic-final-box').classList.remove('hidden');
+      }
+      dlg.scrollTop = dlg.scrollHeight;
+    }
+
+    function resetSocratic() {
+      document.getElementById('socratic-zeroai-box').classList.remove('hidden');
+      document.getElementById('socratic-rounds-box').classList.add('hidden');
+      socraticStep = 0;
+    }
+
+    // Calculadora Interativa de ECE
+    let eceRows = [
+      { id: 1, mode: 'zero', conf: 90, acc: 0 },
+      { id: 2, mode: 'zero', conf: 80, acc: 1 },
+      { id: 3, mode: 'tutor', conf: 80, acc: 1 },
+      { id: 4, mode: 'tutor', conf: 70, acc: 1 },
+    ];
+    let eceNextId = 5;
+
+    function computeEce(rows) {
+      if (!rows.length) return { ece: 0, meanConf: 0, meanAcc: 0 };
+      const n = rows.length;
+      // Agrupamento em 10 bins de confiança (0-10%, ..., 90-100%)
+      const bins = {};
+      let sumConf = 0;
+      let sumAcc = 0;
+      rows.forEach(r => {
+        const c = Math.min(100, Math.max(0, Number(r.conf))) / 100;
+        const a = Number(r.acc);
+        sumConf += c;
+        sumAcc += a;
+        const binIdx = Math.min(9, Math.floor(c * 10));
+        if (!bins[binIdx]) bins[binIdx] = [];
+        bins[binIdx].push({ c, a });
+      });
+      let ece = 0;
+      Object.values(bins).forEach(b => {
+        const bAcc = b.reduce((s, x) => s + x.a, 0) / b.length;
+        const bConf = b.reduce((s, x) => s + x.c, 0) / b.length;
+        ece += (b.length / n) * Math.abs(bAcc - bConf);
+      });
+      return { ece, meanConf: sumConf / n, meanAcc: sumAcc / n };
+    }
+
+    function getCalibrationDiag(stats) {
+      if (stats.ece <= 0.12) {
+        return { text: 'Bem calibrado (alinhamento metacognitivo adequado)', cls: 'text-emerald-700' };
+      }
+      if (stats.meanConf > stats.meanAcc) {
+        return { text: 'Falsa proficiência / Excesso de confiança', cls: 'text-rose-700' };
+      }
+      return { text: 'Subconfiança (acurácia superior à confiança)', cls: 'text-amber-700' };
+    }
+
+    function renderEceTable() {
+      const tbody = document.getElementById('ece-table-body');
+      tbody.innerHTML = '';
+      eceRows.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        const modeBadge = row.mode === 'zero'
+          ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">Zero-AI</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-800 border border-teal-200">Tutor Socrático</span>';
+        tr.innerHTML = `
+          <td class="py-2 pr-2 font-semibold text-navy-900">#${idx + 1}</td>
+          <td class="py-2 px-2">${modeBadge}</td>
+          <td class="py-2 px-2">
+            <input type="number" min="0" max="100" value="${row.conf}" onchange="updateEceRow(${row.id}, 'conf', this.value)" class="w-16 px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold" />
+          </td>
+          <td class="py-2 px-2">
+            <select onchange="updateEceRow(${row.id}, 'acc', this.value)" class="px-2 py-1 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+              <option value="1" ${row.acc == 1 ? 'selected' : ''}>1 (Acertou)</option>
+              <option value="0" ${row.acc == 0 ? 'selected' : ''}>0 (Errou)</option>
+            </select>
+          </td>
+          <td class="py-2 pl-2 text-right">
+            <button onclick="removeEceRow(${row.id})" class="text-rose-600 hover:text-rose-800 font-semibold text-xs">Remover</button>
+          </td>`;
+        tbody.appendChild(tr);
+      });
+
+      const zeroStats = computeEce(eceRows.filter(r => r.mode === 'zero'));
+      const tutorStats = computeEce(eceRows.filter(r => r.mode === 'tutor'));
+
+      document.getElementById('ece-zero-val').textContent = zeroStats.ece.toFixed(2).replace('.', ',');
+      document.getElementById('ece-zero-bar').style.width = `${Math.min(100, zeroStats.ece * 100)}%`;
+      const zd = getCalibrationDiag(zeroStats);
+      const zEl = document.getElementById('ece-zero-diag');
+      zEl.textContent = zd.text;
+      zEl.className = `text-xs font-semibold ${zd.cls}`;
+
+      document.getElementById('ece-tutor-val').textContent = tutorStats.ece.toFixed(2).replace('.', ',');
+      document.getElementById('ece-tutor-bar').style.width = `${Math.min(100, tutorStats.ece * 100)}%`;
+      const td = getCalibrationDiag(tutorStats);
+      const tEl = document.getElementById('ece-tutor-diag');
+      tEl.textContent = td.text;
+      tEl.className = `text-xs font-semibold ${td.cls}`;
+    }
+
+    function updateEceRow(id, field, val) {
+      const row = eceRows.find(r => r.id === id);
+      if (row) {
+        row[field] = Number(val);
+        renderEceTable();
+      }
+    }
+
+    function addEceRow(mode) {
+      eceRows.push({ id: eceNextId++, mode, conf: 75, acc: 1 });
+      renderEceTable();
+    }
+
+    function removeEceRow(id) {
+      eceRows = eceRows.filter(r => r.id !== id);
+      renderEceTable();
+    }
+
+    /* ---------------------------------------------------------------------
+       ABA 4: GUIA DEFT-AI & SIMULADOR DE RUBRICA OSCE
+       --------------------------------------------------------------------- */
+    function updateDeftCount() {
+      const chks = document.querySelectorAll('.deft-chk');
+      let count = 0;
+      chks.forEach(c => { if (c.checked) count++; });
+      document.getElementById('deft-count').textContent = `${count} / ${chks.length} etapas`;
+    }
+
+    function generateAndCopyPortfolio() {
+      const chks = document.querySelectorAll('.deft-chk');
+      const labels = ['D (Diagnosis/Discourse)', 'E (Evidence)', 'F (Feedback)', 'T (Teaching/Note Bloat)', 'R (Recommendation/EPA)'];
+      const done = [];
+      chks.forEach((c, i) => { if (c.checked) done.push(labels[i]); });
+      const epa = document.querySelector('input[name="epa-level"]:checked')?.value || 'Não selecionado';
+      const obs = document.getElementById('deft-obs').value.trim() || 'Sem observações adicionais.';
+      const record = [
+        'REGISTRO DE SUPERVISÃO CLÍNICA DEFT-AI — INTERNATO MÉDICO (FAMED/UFC)',
+        `Etapas DEFT-AI conduzidas à beira do leito (${done.length}/5): ${done.length ? done.join(', ') : 'Nenhuma marcada'}`,
+        `Nível de Confiabilidade Atribuído (EPA): ${epa}`,
+        `Observações do Preceptor: ${obs}`
+      ].join('\n');
+      copyTextToClipboard(record, 'Registro DEFT-AI para Portfólio');
+    }
+
+    const osceScores = { 1: null, 2: null, 3: null, 4: null };
+
+    function setOsce(domain, score) {
+      osceScores[domain] = score;
+      const btns = document.querySelectorAll(`.osce-btn-${domain}`);
+      btns.forEach(b => {
+        b.className = `osce-btn-${domain} py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50`;
+      });
+      const idSuffix = String(score).replace('.', '');
+      const activeBtn = document.getElementById(`osce-${domain}-${idSuffix}`);
+      if (activeBtn) {
+        activeBtn.className = `osce-btn-${domain} py-1.5 rounded-lg text-xs font-bold border border-teal-700 bg-teal-700 text-white shadow-sm`;
+      }
+      updateOsceTotal();
+    }
+
+    function updateOsceTotal() {
+      const vals = Object.values(osceScores);
+      const answered = vals.filter(v => v !== null).length;
+      const total = vals.reduce((acc, v) => acc + (v || 0), 0);
+      document.getElementById('osce-score-display').textContent = total.toFixed(1).replace('.', ',');
+
+      const card = document.getElementById('osce-result-card');
+      const fb = document.getElementById('osce-feedback-text');
+
+      if (answered === 0) {
+        card.className = 'p-4 rounded-xl bg-slate-100 border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3';
+        fb.textContent = 'Selecione a pontuação nos 4 domínios acima.';
+        fb.className = 'text-xs font-semibold text-slate-600 mt-0.5';
+        return;
+      }
+
+      if (total >= 9.0) {
+        card.className = 'p-4 rounded-xl bg-emerald-50 border-2 border-emerald-400 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3';
+        fb.textContent = 'Meta de Excelência e Empatia Atingida (>= 9,0/10,0).';
+        fb.className = 'text-xs font-bold text-emerald-800 mt-0.5';
+      } else if (total >= 7.0) {
+        card.className = 'p-4 rounded-xl bg-teal-50 border-2 border-teal-400 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3';
+        fb.textContent = 'Aprovado — Atende à nota mínima institucional da UFC (>= 7,0).';
+        fb.className = 'text-xs font-bold text-teal-800 mt-0.5';
+      } else {
+        card.className = 'p-4 rounded-xl bg-rose-50 border-2 border-rose-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3';
+        fb.textContent = 'Abaixo da meta mínima (< 7,0) — Requer feedback formativo e nova estação.';
+        fb.className = 'text-xs font-bold text-rose-800 mt-0.5';
+      }
+    }
+
+    function resetOsce() {
+      [1, 2, 3, 4].forEach(d => {
+        osceScores[d] = null;
+        document.querySelectorAll(`.osce-btn-${d}`).forEach(b => {
+          b.className = `osce-btn-${d} py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50`;
+        });
+      });
+      updateOsceTotal();
+    }
+
+    /* ---------------------------------------------------------------------
+       INICIALIZAÇÃO AO CARREGAR A PÁGINA
+       --------------------------------------------------------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      resetPatientChat();
+      selectAdversarialCase(1);
+      renderEceTable();
+    });
+  </script>
+</body>
+</html>
